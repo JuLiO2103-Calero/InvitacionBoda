@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#21293e">
+    <title>Invitación de boda | Julio & Ester</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,500&family=Pinyon+Script&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            /* Paleta */
+            --navy: #21293e;
+            --slate: #626a75;
+            --steel: #7c8c9a;
+            --tan: #ad977e;
+            --paper: #d8d3cf;
+
+            --serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+            --script: 'Pinyon Script', 'Cormorant Garamond', Georgia, serif;
+
+            /* Textura de papel rústico (se reutiliza en la hoja que gira) */
+            --paper-bg:
+                url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.42  0 0 0 0 0.37  0 0 0 0 0.32  0 0 0 0.5 0'/></filter><rect width='400' height='400' filter='url(%23n)'/></svg>"),
+                url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'><filter id='m'><feTurbulence type='fractalNoise' baseFrequency='0.012 0.02' numOctaves='4' seed='7'/><feColorMatrix values='0 0 0 0 0.68  0 0 0 0 0.59  0 0 0 0 0.49  0 0 0 0.45 -0.08'/></filter><rect width='600' height='600' filter='url(%23m)'/></svg>"),
+                url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='500' height='500'><filter id='f'><feTurbulence type='turbulence' baseFrequency='0.04 0.6' numOctaves='2' seed='3'/><feColorMatrix values='0 0 0 0 0.4  0 0 0 0 0.38  0 0 0 0 0.35  0 0 0 0.35 -0.12'/></filter><rect width='500' height='500' filter='url(%23f)'/></svg>"),
+                radial-gradient(ellipse at 20% 10%, #ebe7e3 0%, transparent 55%),
+                radial-gradient(ellipse at 80% 90%, #c8c0b7 0%, transparent 60%);
+            --paper-edge:
+                inset 0 0 90px rgba(173, 151, 126, .55),
+                inset 0 0 18px rgba(33, 41, 62, .22);
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            color: var(--navy);
+            font-family: var(--serif);
+            background: radial-gradient(ellipse at center, var(--slate) 0%, var(--navy) 100%);
+        }
+
+        /* ---------- Hoja de papel rústico ---------- */
+        #app {
+            width: min(100%, 520px);
+            min-height: 100vh;
+            margin: auto;
+            position: relative;
+            overflow: hidden;
+            perspective: 2200px;
+            background-color: var(--paper);
+            background-image: var(--paper-bg);
+            box-shadow: 0 0 50px rgba(0, 0, 0, .55), var(--paper-edge);
+        }
+
+        /* ---------- Pantallas (cada una trae su propio marco) ---------- */
+        .screen {
+            display: none;
+            min-height: 100vh;
+            padding: 56px 40px 48px;
+            position: relative;
+            text-align: center;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .screen.active {
+            display: flex
+        }
+
+        /* Marco exterior: línea azul marino + línea fina color arena */
+        .screen::before {
+            content: "";
+            position: absolute;
+            inset: 14px;
+            border: 2px solid var(--navy);
+            outline: 1px solid var(--tan);
+            outline-offset: -8px;
+            pointer-events: none;
+        }
+
+        /* Adornos en las cuatro esquinas */
+        .screen::after {
+            content: "";
+            position: absolute;
+            inset: 8px;
+            pointer-events: none;
+            background-repeat: no-repeat;
+            background-size: 46px 46px;
+            background-position: left top, right top, left bottom, right bottom;
+            background-image:
+                url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 46' fill='none' stroke='%23ad977e' stroke-width='1.6'><path d='M3 43V12C3 7 7 3 12 3h31'/><path d='M3 3l12 12M10 3c0 4 3 7 7 7M3 10c4 0 7 3 7 7'/><circle cx='22' cy='22' r='2.2' fill='%23ad977e'/><path d='M22 3v8M3 22h8'/></svg>"),
+                url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 46' fill='none' stroke='%23ad977e' stroke-width='1.6'><g transform='translate(46 0) scale(-1 1)'><path d='M3 43V12C3 7 7 3 12 3h31'/><path d='M3 3l12 12M10 3c0 4 3 7 7 7M3 10c4 0 7 3 7 7'/><circle cx='22' cy='22' r='2.2' fill='%23ad977e'/><path d='M22 3v8M3 22h8'/></g></svg>"),
+                url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 46' fill='none' stroke='%23ad977e' stroke-width='1.6'><g transform='translate(0 46) scale(1 -1)'><path d='M3 43V12C3 7 7 3 12 3h31'/><path d='M3 3l12 12M10 3c0 4 3 7 7 7M3 10c4 0 7 3 7 7'/><circle cx='22' cy='22' r='2.2' fill='%23ad977e'/><path d='M22 3v8M3 22h8'/></g></svg>"),
+                url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 46' fill='none' stroke='%23ad977e' stroke-width='1.6'><g transform='translate(46 46) scale(-1 -1)'><path d='M3 43V12C3 7 7 3 12 3h31'/><path d='M3 3l12 12M10 3c0 4 3 7 7 7M3 10c4 0 7 3 7 7'/><circle cx='22' cy='22' r='2.2' fill='%23ad977e'/><path d='M22 3v8M3 22h8'/></g></svg>");
+        }
+
+        /* ---------- Hoja que gira como página de libro ---------- */
+        .leaf {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 15;
+            transform-origin: left center;
+            pointer-events: none;
+            will-change: transform;
+            backface-visibility: hidden;
+        }
+
+        .leaf .screen {
+            display: flex;
+            background-color: var(--paper);
+            background-image: var(--paper-bg);
+            box-shadow: var(--paper-edge);
+        }
+
+        .leaf.next {
+            animation: turnNext 1s cubic-bezier(.5, .05, .3, 1) forwards
+        }
+
+        .leaf.prev {
+            animation: turnPrev 1s cubic-bezier(.5, .05, .3, 1) forwards
+        }
+
+        @keyframes turnNext {
+            0% {
+                transform: rotateY(0deg)
+            }
+
+            100% {
+                transform: rotateY(-96deg)
+            }
+        }
+
+        @keyframes turnPrev {
+            0% {
+                transform: rotateY(-96deg)
+            }
+
+            100% {
+                transform: rotateY(0deg)
+            }
+        }
+
+        /* Sombra sobre la hoja al levantarse */
+        .leaf .shade {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to left, rgba(33, 41, 62, .55), rgba(33, 41, 62, 0) 80%);
+            pointer-events: none;
+        }
+
+        .leaf.next .shade {
+            animation: shadeIn 1s ease-in forwards
+        }
+
+        .leaf.prev .shade {
+            animation: shadeOut 1s ease-out forwards
+        }
+
+        @keyframes shadeIn {
+            from {
+                opacity: 0
+            }
+
+            to {
+                opacity: 1
+            }
+        }
+
+        @keyframes shadeOut {
+            from {
+                opacity: 1
+            }
+
+            to {
+                opacity: 0
+            }
+        }
+
+        /* Sombra proyectada sobre la página de abajo */
+        #app.turning::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 12;
+            pointer-events: none;
+            background: linear-gradient(to right, rgba(33, 41, 62, .42), rgba(33, 41, 62, 0) 60%);
+            animation: cast 1s ease-in-out forwards;
+        }
+
+        @keyframes cast {
+            0% {
+                opacity: 0
+            }
+
+            45% {
+                opacity: 1
+            }
+
+            100% {
+                opacity: 0
+            }
+        }
+
+        @keyframes lift {
+            from {
+                transform: translateY(0) scale(1)
+            }
+
+            to {
+                transform: translateY(-8px) scale(1.04)
+            }
+        }
+
+        /* ---------- Tipografía ---------- */
+        .eyebrow {
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--slate);
+        }
+
+        h1,
+        h2 {
+            font-weight: 400;
+            margin: 10px 0;
+            color: var(--navy);
+        }
+
+        h1 {
+            font-family: var(--script);
+            font-size: clamp(48px, 14vw, 70px);
+            line-height: 1.1;
+        }
+
+        h2 {
+            font-family: var(--script);
+            font-size: 40px;
+            line-height: 1.15;
+        }
+
+        p {
+            line-height: 1.65;
+            font-size: 18px;
+            margin: 10px 0;
+            color: var(--navy);
+        }
+
+        em {
+            font-style: italic
+        }
+
+        /* Divisor con rombo */
+        .rule {
+            width: 150px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--tan) 20%, var(--tan) 80%, transparent);
+            margin: 16px auto;
+            position: relative;
+        }
+
+        .rule::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 9px;
+            height: 9px;
+            background: var(--paper);
+            border: 1px solid var(--tan);
+            transform: translate(-50%, -50%) rotate(45deg);
+        }
+
+        /* ---------- Botones ---------- */
+        button {
+            border: 1px solid var(--navy);
+            border-radius: 2px;
+            background: var(--navy);
+            color: var(--paper);
+            padding: 11px 24px;
+            font: 700 13px var(--serif);
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            box-shadow: 0 3px 8px rgba(33, 41, 62, .3);
+            cursor: pointer;
+            margin: 8px 5px;
+            transition: transform .2s, background .2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            background: var(--slate)
+        }
+
+        button:disabled {
+            opacity: .55;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* ---------- Sobre de papel kraft ---------- */
+        .envelope {
+            width: min(76vw, 310px);
+            height: 210px;
+            background:
+                url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3'/><feColorMatrix values='0 0 0 0 0.3  0 0 0 0 0.25  0 0 0 0 0.18  0 0 0 0.5 0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>"),
+                linear-gradient(145deg, #bba48b, #a38c72);
+            border: 1px solid #7f6d58;
+            border-radius: 3px;
+            position: relative;
+            margin: 26px auto 22px;
+            box-shadow: 0 22px 28px rgba(33, 41, 62, .35);
+            cursor: pointer;
+            transform-origin: top center;
+        }
+
+        .envelope::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, #a08a70, #917c63);
+            clip-path: polygon(0 0, 100% 0, 50% 62%);
+            z-index: 2;
+            filter: drop-shadow(0 3px 2px rgba(0, 0, 0, .25));
+        }
+
+        .envelope::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(35deg, #b39d83 50%, #c1ae96 50%);
+            clip-path: polygon(0 100%, 50% 44%, 100% 100%);
+            z-index: 1;
+        }
+
+        .seal {
+            position: absolute;
+            left: 50%;
+            top: 58%;
+            transform: translate(-50%, -50%);
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 30%, #46516f, var(--navy) 80%);
+            color: var(--paper);
+            font: italic 600 19px var(--serif);
+            display: grid;
+            place-items: center;
+            z-index: 4;
+            border: 2px solid #171d2e;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, .4), inset 0 0 0 4px rgba(255, 255, 255, .06);
+            letter-spacing: -1px;
+        }
+
+        /* ---------- Contenido ---------- */
+        .letter {
+            width: 100%;
+            padding: 6px 4px
+        }
+
+        .letter h2 {
+            font-size: 52px
+        }
+
+        .rings {
+            margin: 14px auto 4px;
+            width: 170px;
+            height: 125px;
+            display: block;
+            filter: drop-shadow(0 4px 3px rgba(33, 41, 62, .25));
+        }
+
+        .rings svg {
+            width: 100%;
+            height: 100%
+        }
+
+        .details {
+            background: rgba(255, 255, 255, .28);
+            border: 1px solid var(--tan);
+            outline: 1px solid rgba(173, 151, 126, .5);
+            outline-offset: 3px;
+            padding: 10px 16px;
+            width: 100%;
+            max-width: 370px;
+            margin: 6px 0;
+        }
+
+        .detail-line {
+            padding: 11px 6px;
+            border-bottom: 1px solid rgba(173, 151, 126, .6);
+        }
+
+        .detail-line:last-child {
+            border: 0
+        }
+
+        .detail-line small {
+            display: block;
+            font-size: 10.5px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--slate);
+            margin-bottom: 3px;
+            font-weight: 700;
+        }
+
+        .detail-line strong {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--navy)
+        }
+
+        .count {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 16px 0;
+        }
+
+        .count span {
+            border: 1px solid var(--navy);
+            background: rgba(255, 255, 255, .3);
+            color: var(--navy);
+            padding: 10px 6px 8px;
+            min-width: 66px;
+            font-size: 28px;
+            font-weight: 600;
+        }
+
+        .count small {
+            display: block;
+            font-size: 10px;
+            letter-spacing: 2px;
+            color: var(--slate);
+            font-weight: 700;
+        }
+
+        .program {
+            width: 100%;
+            max-width: 380px;
+            text-align: left;
+            background: rgba(255, 255, 255, .26);
+            border: 1px solid var(--tan);
+            outline: 1px solid rgba(173, 151, 126, .5);
+            outline-offset: 3px;
+            padding: 6px 16px;
+        }
+
+        .program .item {
+            display: flex;
+            gap: 14px;
+            align-items: center;
+            padding: 9px 0;
+            border-bottom: 1px solid rgba(173, 151, 126, .55);
+            font-size: 17px;
+            line-height: 1.3;
+        }
+
+        .program .item:last-child {
+            border: 0
+        }
+
+        .program .symbol {
+            font-size: 15px;
+            font-style: italic;
+            font-weight: 700;
+            width: 26px;
+            text-align: center;
+            color: var(--slate);
+            flex-shrink: 0;
+        }
+
+        .pass {
+            border: 1px solid var(--tan);
+            outline: 1px solid rgba(173, 151, 126, .5);
+            outline-offset: 4px;
+            background: rgba(255, 255, 255, .3);
+            padding: 20px 16px;
+            width: 100%;
+            max-width: 340px;
+            margin: 6px 0 10px;
+        }
+
+        .pass strong {
+            display: block;
+            font-size: 15px;
+            letter-spacing: 3px;
+            margin: 6px 0;
+            font-weight: 700;
+        }
+
+        input,
+        select {
+            width: 100%;
+            max-width: 340px;
+            border: 0;
+            border-bottom: 1.5px solid var(--navy);
+            border-radius: 0;
+            padding: 10px 6px;
+            font: 20px var(--serif);
+            text-align: center;
+            text-align-last: center;
+            margin: 6px 0;
+            background: rgba(255, 255, 255, .3);
+            color: var(--navy);
+            outline: none;
+        }
+
+        select {
+            cursor: pointer
+        }
+
+        input::placeholder {
+            color: var(--slate);
+            font-style: italic
+        }
+
+        input:focus,
+        select:focus {
+            background: rgba(255, 255, 255, .55)
+        }
+
+        .note {
+            font-size: 14px;
+            color: var(--slate);
+            font-style: italic;
+            font-weight: 600;
+        }
+
+        .note:empty {
+            display: none
+        }
+
+        .nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 14px;
+        }
+
+        .dots {
+            position: relative;
+            z-index: 20;
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            margin-top: -34px;
+            padding-bottom: 26px;
+        }
+
+        .dot {
+            width: 7px;
+            height: 7px;
+            background: rgba(33, 41, 62, .28);
+            transform: rotate(45deg);
+            cursor: pointer;
+        }
+
+        .dot.on {
+            background: var(--navy)
+        }
+    </style>
+</head>
+
+<body>
+    <div id="app">
+        <section class="screen active" id="s0">
+            <div class="eyebrow">Una historia de amor · una promesa para siempre</div>
+            <div class="envelope" onclick="openInvite()">
+                <div class="seal">J&amp;E</div>
+            </div>
+            <h1>Julio &amp; Ester</h1>
+            <div class="rule"></div>
+            <p>Con la bendición de Dios,<br>¡le invitamos a nuestra boda!</p>
+            <div class="note">Toque el sobre para comenzar</div>
+        </section>
+
+        <section class="screen" id="s1">
+            <div class="letter" id="letter">
+                <div class="eyebrow">Con la bendición de Dios</div>
+                <h2>Julio &amp; Ester</h2>
+                <div class="rule"></div>
+                <p>Con amor y gratitud, hemos decidido dar un paso muy importante en nuestras vidas.</p>
+                <p>Nos llena de alegría compartir este momento tan especial con usted y tenerle como parte de nuestra
+                    historia.</p>
+                <h2 style="font-size:36px">¡Acompáñenos!</h2>
+                <div class="rings"><svg viewBox="0 0 200 140" aria-label="Anillos de boda">
+                        <defs>
+                            <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+                                <stop stop-color="#ece6dd" />
+                                <stop offset=".45" stop-color="#ad977e" />
+                                <stop offset=".72" stop-color="#d3c6b3" />
+                                <stop offset="1" stop-color="#7f6c55" />
+                            </linearGradient>
+                        </defs>
+                        <ellipse cx="78" cy="78" rx="48" ry="43" fill="none" stroke="url(#gold)" stroke-width="13" />
+                        <ellipse cx="122" cy="68" rx="48" ry="43" fill="none" stroke="url(#gold)" stroke-width="13" />
+                    </svg></div>
+            </div>
+            <div class="nav"><button onclick="prev()">‹ Anterior</button><button onclick="next()">Siguiente ›</button>
+            </div>
+        </section>
+
+        <section class="screen" id="s2">
+            <div class="eyebrow">El día de nuestra unión</div>
+            <h2>Fecha &amp; Lugar</h2>
+            <div class="rule"></div>
+            <div class="details">
+                <div class="detail-line"><small>Fecha</small><strong>Sábado, 26 de diciembre de 2026</strong></div>
+                <div class="detail-line"><small>Hora</small><strong>4:30 p. m.</strong></div>
+                <div class="detail-line"><small>Lugar</small><strong>Iglesia de Dios B° La Esperanza</strong></div>
+                <div class="detail-line"><small>Direccion</small><strong>B° La Esperanza, plaza Julio Martinez, 2
+                        cuadras al oeste, 3 cuadras al sur</strong></div>
+                <div class="detail-line"><small>Vestimenta</small><strong>Elegante</strong></div>
+            </div>
+            <p style="font-size:15px;font-style:italic">Paleta sugerida: azul marino, celeste y beige.</p>
+            <div class="nav"><button onclick="prev()">‹ Anterior</button><button onclick="next()">Siguiente ›</button>
+            </div>
+        </section>
+
+        <section class="screen" id="s3">
+            <div class="eyebrow">Falta poco para nuestro gran día</div>
+            <h2>Cuenta regresiva</h2>
+            <div class="rule"></div>
+            <div class="count"><span><b id="days">—</b><small>DÍAS</small></span><span><b
+                        id="hours">—</b><small>HORAS</small></span><span><b
+                        id="mins">—</b><small>MIN</small></span><span><b id="secs">—</b><small>SEG</small></span></div>
+            <p style="font-size:20px">“Mejores son dos que uno…”<br><em>Eclesiastés 4:9–12</em></p>
+            <div class="nav"><button onclick="prev()">‹ Anterior</button><button onclick="next()">Siguiente ›</button>
+            </div>
+        </section>
+
+        <section class="screen" id="s4">
+            <div class="eyebrow">Con Dios como centro</div>
+            <h2>Programa cristiano</h2>
+            <div class="rule"></div>
+            <div class="program">
+                <div class="item"><span class="symbol">I</span><span>Entrada de los novios</span></div>
+                <div class="item"><span class="symbol">II</span><span>Bienvenida y oración inicial</span></div>
+                <div class="item"><span class="symbol">III</span><span>Tiempo de adoración</span></div>
+                <div class="item"><span class="symbol">IV</span><span>Especiales musicales</span></div>
+                <div class="item"><span class="symbol">V</span><span>Mensaje de la Palabra de Dios</span></div>
+                <div class="item"><span class="symbol">VI</span><span>Votos matrimoniales e intercambio de
+                        anillos</span></div>
+                <div class="item"><span class="symbol">VII</span><span>Firma del acta matrimonial</span></div>
+                <div class="item"><span class="symbol">VIII</span><span>Oración y bendición</span></div>
+                <div class="item"><span class="symbol">IX</span><span>Presentación de los recién casados y salida</span>
+                </div>
+            </div>
+            <p class="note">La entrada será únicamente de los novios, sin cortejo.</p>
+            <div class="nav"><button onclick="prev()">‹ Anterior</button><button onclick="next()">Siguiente ›</button>
+            </div>
+        </section>
+
+        <section class="screen" id="s5">
+            <div class="eyebrow">Nos encantará contar con usted</div>
+            <h2>Confirmación de asistencia</h2>
+            <div class="rule"></div>
+            <div class="pass">
+                <div class="eyebrow">Pase especial</div>
+                <div class="rings" style="width:130px;height:95px"><svg viewBox="0 0 200 140">
+                        <defs>
+                            <linearGradient id="gold3" x1="0" y1="0" x2="1" y2="1">
+                                <stop stop-color="#ece6dd" />
+                                <stop offset=".5" stop-color="#ad977e" />
+                                <stop offset="1" stop-color="#7f6c55" />
+                            </linearGradient>
+                        </defs>
+                        <ellipse cx="78" cy="78" rx="48" ry="43" fill="none" stroke="url(#gold3)" stroke-width="13" />
+                        <ellipse cx="122" cy="68" rx="48" ry="43" fill="none" stroke="url(#gold3)" stroke-width="13" />
+                    </svg></div>
+                <strong>PASE VÁLIDO PARA 1 PERSONA</strong>
+                <p style="margin:4px 0 0">Julio &amp; Ester · 26.12.2026</p>
+            </div>
+
+            <!-- Cada campo tiene su propio id (antes todos eran "guest") -->
+            <input id="guestName" name="nombre" placeholder="Nombre" aria-label="Nombre de la persona invitada"
+                autocomplete="given-name">
+            <input id="guestLastName" name="apellido" placeholder="Apellido"
+                aria-label="Apellido de la persona invitada" autocomplete="family-name">
+            <select id="guestRelation" name="parentesco" aria-label="Parentesco" required>
+                <option value="" disabled selected>-- Parentesco --</option>
+                <option value="FAMILIAR">Familiar</option>
+                <option value="AMIGO">Amigo</option>
+                <option value="HERMANO IGLESIA">Hermano de la Iglesia</option>
+            </select>
+            <select id="guestGift" name="tipo_regalo" aria-label="Tipo de regalo" required>
+                <option value="" disabled selected>-- Tipo de regalo --</option>
+                <option value="0">Regalo físico</option>
+                <option value="1">Regalo monetario</option>
+            </select>
+            <select id="guestWhatsapp" name="enviar_whatsapp" aria-label="Enviar también por WhatsApp">
+                <option value="SI" selected>Sí, enviar también por WhatsApp</option>
+                <option value="NO">No, solo registrar mi confirmación</option>
+            </select>
+
+            <button id="rsvpBtn" onclick="rsvp()">Confirmar invitación</button>
+            <p class="note" id="rsvpStatus" aria-live="polite"></p>
+            <p class="note">Si elige enviar por WhatsApp, se abrirá un mensaje listo para enviar.</p>
+            <div class="nav"><button id="rsvpPrev" onclick="prev()">‹ Anterior</button><button
+                    onclick="next()">Siguiente ›</button>
+            </div>
+        </section>
+
+        <section class="screen" id="s6">
+            <div class="eyebrow">Con amor y la bendición de Dios</div>
+            <h1>Gracias</h1>
+            <div class="rule"></div>
+            <p>por acompañarnos<br>en el comienzo de nuestra historia.</p>
+            <p>Su presencia y cariño hacen este momento aún más inolvidable.</p>
+            <div class="rings"><svg viewBox="0 0 200 140">
+                    <defs>
+                        <linearGradient id="gold4" x1="0" y1="0" x2="1" y2="1">
+                            <stop stop-color="#ece6dd" />
+                            <stop offset=".5" stop-color="#ad977e" />
+                            <stop offset="1" stop-color="#7f6c55" />
+                        </linearGradient>
+                    </defs>
+                    <ellipse cx="78" cy="78" rx="48" ry="43" fill="none" stroke="url(#gold4)" stroke-width="13" />
+                    <ellipse cx="122" cy="68" rx="48" ry="43" fill="none" stroke="url(#gold4)" stroke-width="13" />
+                </svg></div>
+            <h2 style="font-size:50px">Julio &amp; Ester</h2>
+            <button onclick="go(0)">Volver al inicio</button>
+        </section>
+
+        <div class="dots" id="dots"></div>
+    </div>
+
+    <script>
+        /* =====================================================
+           NAVEGACIÓN Y ANIMACIÓN DE PÁGINAS
+           ===================================================== */
+        let current = 0;
+        let turning = false;
+
+        const app = document.getElementById('app');
+        const screens = [...document.querySelectorAll('.screen')];
+        const dots = document.getElementById('dots');
+
+        function setActive(target) {
+            screens.forEach(s => s.classList.toggle('active', s === target));
+        }
+
+        function updateDots() {
+            document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('on', i === current));
+        }
+
+        // Copia de una página para que gire como hoja de libro
+        function makeFace(src) {
+            const face = src.cloneNode(true);
+            face.removeAttribute('id');
+            face.classList.add('active');
+
+            // Los ids de los degradados de los anillos se renombran para no chocar con los originales
+            face.querySelectorAll('svg [id]').forEach(el => {
+                const old = el.id, nid = old + '-c', ref = 'url(#' + old + ')';
+                el.id = nid;
+                face.querySelectorAll('svg [fill], svg [stroke]').forEach(r => {
+                    if (r.getAttribute('fill') === ref) r.setAttribute('fill', 'url(#' + nid + ')');
+                    if (r.getAttribute('stroke') === ref) r.setAttribute('stroke', 'url(#' + nid + ')');
+                });
+            });
+            face.querySelectorAll('[id]').forEach(el => { if (!el.closest('svg')) el.removeAttribute('id'); });
+
+            const env = face.querySelector('.envelope');
+            if (env) env.style.animation = 'none';
+
+            // Conserva lo que la persona ya escribió o eligió en el formulario
+            const srcFields = src.querySelectorAll('input, select');
+            face.querySelectorAll('input, select').forEach((f, i) => { f.value = srcFields[i].value; });
+
+            return face;
+        }
+
+        function go(n) {
+            n = Math.max(0, Math.min(screens.length - 1, n));
+            if (n === current || turning) return;
+
+            // No se puede retroceder desde la confirmación hasta haber confirmado
+            if (current === FORM_INDEX && n < current && !confirmed) {
+                setStatus('Primero confirme su asistencia para poder regresar.');
+                return;
+            }
+
+            const dir = n > current ? 'next' : 'prev';
+            const from = screens[current];
+            const to = screens[n];
+
+            const leaf = document.createElement('div');
+            leaf.className = 'leaf ' + dir;
+            const shade = document.createElement('div');
+            shade.className = 'shade';
+            // Al avanzar gira la página actual; al retroceder, gira la página anterior de vuelta
+            leaf.append(makeFace(dir === 'next' ? from : to), shade);
+
+            turning = true;
+            app.classList.add('turning');
+            window.scrollTo(0, 0);
+
+            if (dir === 'next') setActive(to);
+
+            const envOrig = screens[0].querySelector('.envelope');
+            if (envOrig) envOrig.style.animation = 'none';
+
+            app.appendChild(leaf);
+
+            current = n;
+            updateDots();
+
+            leaf.addEventListener('animationend', function (e) {
+                if (e.target !== leaf) return;
+                setActive(to);
+                leaf.remove();
+                app.classList.remove('turning');
+                turning = false;
+            });
+        }
+
+        function next() { go(current + 1); }
+        function prev() { go(current - 1); }
+
+        function openInvite() {
+            if (turning) return;
+            const env = document.querySelector('#s0 .envelope');
+            env.style.animation = 'lift .35s ease forwards';
+            setTimeout(() => go(1), 300);
+        }
+
+        screens.forEach((_, i) => {
+            const d = document.createElement('span');
+            d.className = 'dot' + (i === 0 ? ' on' : '');
+            d.onclick = () => go(i);
+            dots.appendChild(d);
+        });
+
+        /* =====================================================
+           CONFIRMACIÓN DE ASISTENCIA
+           ===================================================== */
+        const WHATSAPP_NUMBER = '50576362223';
+
+        // API de invitados (Render)
+        const API_URL = 'https://api-invitados-uycc.onrender.com/InsertarInvitado';
+
+        // Render (plan gratis) "duerme" la API y la primera llamada puede tardar ~30-60 s.
+        const API_TIMEOUT_MS = 60000;
+
+        // true  = si la API falla, NO se abre WhatsApp y se muestra el error.
+        // false = si la API falla, igual se abre WhatsApp para que la persona pueda confirmar.
+        const REQUIRE_API_SUCCESS = false;
+
+        const rsvpBtn = document.getElementById('rsvpBtn');
+        const rsvpStatus = document.getElementById('rsvpStatus');
+
+        function setStatus(text) {
+            rsvpStatus.textContent = text || '';
+        }
+
+        /* ---- Una sola confirmación por dispositivo ---- */
+        const FORM_INDEX = screens.indexOf(document.getElementById('s5'));
+        const CONFIRMED_KEY = 'boda_julio_ester_confirmado';
+        const rsvpPrev = document.getElementById('rsvpPrev');
+        let confirmed = false;
+
+        function getStoredConfirmation() {
+            try { return JSON.parse(localStorage.getItem(CONFIRMED_KEY)); }
+            catch (e) { return null; }
+        }
+
+        function markConfirmed(data) {
+            confirmed = true;
+            try {
+                localStorage.setItem(CONFIRMED_KEY, JSON.stringify({
+                    nombre: data.nombre,
+                    apellido: data.apellido,
+                    parentesco: data.parentesco,
+                    tipoRegalo: data.tipoRegalo,
+                    enviarWhatsapp: data.enviarWhatsapp ? 'SI' : 'NO',
+                    fecha: data.fechaConfirmacion
+                }));
+            } catch (e) { /* si el navegador no permite guardar, queda bloqueado solo en esta sesión */ }
+        }
+
+        // Bloquea el formulario y habilita el botón "Anterior"
+        function lockForm(message) {
+            document.querySelectorAll('#s5 input, #s5 select').forEach(el => { el.disabled = true; });
+            rsvpBtn.disabled = true;
+            rsvpBtn.textContent = 'Invitación confirmada';
+            rsvpPrev.disabled = false;
+            setStatus(message || 'Ya has confirmado tu asistencia. ¡Gracias!');
+        }
+
+        // Estado inicial al abrir la página
+        (function initConfirmationState() {
+            const stored = getStoredConfirmation();
+            if (stored) {
+                confirmed = true;
+                document.getElementById('guestName').value = stored.nombre || '';
+                document.getElementById('guestLastName').value = stored.apellido || '';
+                document.getElementById('guestRelation').value = stored.parentesco || '';
+                document.getElementById('guestGift').value = stored.tipoRegalo ?? '';
+                document.getElementById('guestWhatsapp').value = stored.enviarWhatsapp || 'SI';
+                lockForm();
+            } else {
+                rsvpPrev.disabled = true; // no puede retroceder sin confirmar
+            }
+        })();
+
+        // Lee y limpia los datos del formulario
+        function getRsvpData() {
+            const relationSel = document.getElementById('guestRelation');
+            const giftSel = document.getElementById('guestGift');
+
+            return {
+                nombre: document.getElementById('guestName').value.trim(),
+                apellido: document.getElementById('guestLastName').value.trim(),
+                parentesco: relationSel.value,                          // FAMILIAR | AMIGO | HERMANO IGLESIA
+                parentescoTexto: relationSel.selectedOptions[0]?.text || '',
+                tipoRegalo: giftSel.value,                              // "0" = físico | "1" = monetario
+                tipoRegaloTexto: giftSel.selectedOptions[0]?.text || '',
+                enviarWhatsapp: document.getElementById('guestWhatsapp').value === 'SI',
+                pases: 1,
+                fechaEvento: '2026-12-26',
+                fechaConfirmacion: new Date().toISOString()
+            };
+        }
+
+        function validateRsvp(data) {
+            if (!data.nombre) return 'Por favor, escriba el nombre de la persona invitada.';
+            if (!data.apellido) return 'Por favor, escriba el apellido de la persona invitada.';
+            if (!data.parentesco) return 'Por favor, seleccione su parentesco.';
+            if (data.tipoRegalo === '') return 'Por favor, seleccione el tipo de regalo.';
+            return null; // todo correcto
+        }
+
+        /* -----------------------------------------------------
+           TODO (API): aquí va la lógica para guardar la confirmación.
+           - Recibe el objeto `data` de getRsvpData().
+           - Si algo falla, lanzá un error con throw new Error('mensaje')
+             y rsvp() mostrará el mensaje y no abrirá WhatsApp.
+           - Si todo sale bien, devolvé la respuesta de tu API (opcional).
+
+           Ejemplo de referencia (descomentalo y ajustá los nombres de
+           los campos a lo que espera tu API):
+
+           const res = await fetch(API_URL, {
+               method: 'POST',
+               headers: { 'Content-Type': 'application/json' },
+               body: JSON.stringify(data)
+           });
+           if (!res.ok) throw new Error('No se pudo guardar la confirmación.');
+           return await res.json();
+        ----------------------------------------------------- */
+        async function saveConfirmation(data) {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), API_TIMEOUT_MS);
+
+            try {
+                const res = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        nombre: data.nombre,
+                        apellido: data.apellido,
+                        parentesco: data.parentesco,
+                        tipo_regalo: Number(data.tipoRegalo) // 0 = físico, 1 = monetario
+                    }),
+                    signal: controller.signal
+                });
+
+                // Tu API responde texto plano (no JSON)
+                const text = await res.text();
+                if (!res.ok) throw new Error(text || 'No se pudo guardar la confirmación.');
+                return text;
+            } catch (err) {
+                if (err.name === 'AbortError') {
+                    throw new Error('El servidor tardó demasiado en responder. Intente de nuevo.');
+                }
+                throw err;
+            } finally {
+                clearTimeout(timer);
+            }
+        }
+
+        function buildWhatsAppMessage(data) {
+            return `Hola, ¡claro que sí estaré en esta honorable celebración! Confirmo mi asistencia: ${data.nombre} ${data.apellido}`;
+        }
+
+        async function rsvp() {
+            if (confirmed) {
+                lockForm();
+                return;
+            }
+
+            setStatus('');
+            const data = getRsvpData();
+
+            const error = validateRsvp(data);
+            if (error) {
+                alert(error);
+                return;
+            }
+
+            rsvpBtn.disabled = true;
+            setStatus('Guardando su confirmación… puede tardar unos segundos.');
+
+            // Se abre la ventana ahora (con el toque del usuario) para que el
+            // navegador del celular no bloquee WhatsApp después de esperar la API.
+            const waWindow = data.enviarWhatsapp ? window.open('about:blank', '_blank') : null;
+            if (waWindow) {
+                waWindow.document.write('<p style="font-family:sans-serif;padding:24px">Guardando su confirmación…</p>');
+            }
+
+            try {
+                await saveConfirmation(data);
+                markConfirmed(data); // solo se marca como confirmado si la API lo guardó
+                setStatus('¡Confirmación guardada!');
+            } catch (err) {
+                console.error(err);
+                // Si no va a WhatsApp, la API es la única vía: si falla, se debe reintentar
+                if (REQUIRE_API_SUCCESS || !data.enviarWhatsapp) {
+                    if (waWindow) waWindow.close();
+                    setStatus(err.message || 'Ocurrió un error al guardar su confirmación. Intente de nuevo.');
+                    rsvpBtn.disabled = false;
+                    return;
+                }
+                setStatus('No pudimos guardar su confirmación en línea, pero puede enviarla por WhatsApp.');
+            }
+
+            if (data.enviarWhatsapp) {
+                const url = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(buildWhatsAppMessage(data));
+                if (waWindow) waWindow.location.href = url;
+                else window.location.href = url;
+            }
+
+            if (confirmed) lockForm('¡Confirmación enviada! Gracias por acompañarnos.');
+            else rsvpBtn.disabled = false;
+        }
+
+        /* =====================================================
+           CUENTA REGRESIVA
+           ===================================================== */
+        function countdown() {
+            const target = new Date('2026-12-26T16:30:00-06:00').getTime();
+            const now = Date.now();
+            const diff = Math.max(0, target - now);
+
+            document.getElementById('days').textContent = Math.floor(diff / 86400000);
+            document.getElementById('hours').textContent = Math.floor((diff % 86400000) / 3600000);
+            document.getElementById('mins').textContent = Math.floor((diff % 3600000) / 60000);
+            document.getElementById('secs').textContent = Math.floor((diff % 60000) / 1000);
+        }
+
+        countdown();
+        setInterval(countdown, 1000);
+    </script>
+</body>
+
+</html>
