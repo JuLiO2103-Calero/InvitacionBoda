@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#21293e">
+    <title>Invitación de boda | Julio & Ester</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,500&family=Pinyon+Script&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+    <div id="app">
+        <section class="screen active" id="s0">
+            <div class="eyebrow">Una historia de amor · una promesa para siempre</div>
+            <div class="envelope" onclick="openInvite()">
+                <div class="seal">J&amp;E</div>
+            </div>
+            <h1>Julio &amp; Ester</h1>
+            <div class="rule"></div>
+            <p id="mensajeBienvenida">
+                Con la bendición de Dios,<br>
+                ¡le invitamos a nuestra boda!
+            </p>
+            <div class="note">Toque el sobre para comenzar</div>
+        </section>
+
+        <section class="screen" id="s1">
+            <div class="letter" id="letter">
+                <div class="eyebrow">Con la bendición de Dios</div>
+                <h2>Julio &amp; Ester</h2>
+                <div class="rule"></div>
+                <p>Con amor y gratitud, hemos decidido dar un paso muy importante en nuestras vidas.</p>
+                <p>Nos llena de alegría compartir este momento tan especial con usted y tenerle como parte de nuestra
+                    historia.</p>
+                <h2 style="font-size:36px">¡Acompáñenos!</h2>
+                <div class="rings"><svg viewBox="0 0 200 140" aria-label="Anillos de boda">
+                        <defs>
+                            <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+                                <stop stop-color="#ece6dd" />
+                                <stop offset=".45" stop-color="#ad977e" />
+                                <stop offset=".72" stop-color="#d3c6b3" />
+                                <stop offset="1" stop-color="#7f6c55" />
+                            </linearGradient>
+                        </defs>
+                        <ellipse cx="78" cy="78" rx="48" ry="43" fill="none" stroke="url(#gold)" stroke-width="13" />
+                        <ellipse cx="122" cy="68" rx="48" ry="43" fill="none" stroke="url(#gold)" stroke-width="13" />
+                    </svg></div>
+            </div>
+            <div class="nav"><button onclick="prev()">‹ Anterior</button><button onclick="next()">Siguiente ›</button>
+            </div>
+        </section>
+
+        <section class="screen" id="s2">
+            <div class="eyebrow">El día de nuestra unión</div>
+            <h2>Fecha &amp; Lugar</h2>
+            <div class="rule"></div>
+            <div class="details">
+                <div class="detail-line"><small>Fecha</small><strong>Sábado, 26 de diciembre de 2026</strong></div>
+                <div class="detail-line"><small>Hora</small><strong>4:30 p. m.</strong></div>
+                <div class="detail-line"><small>Lugar</small><strong>Iglesia de Dios B° La Esperanza</strong></div>
+                <div class="detail-line"><small>Dirección</small><strong>B° La Esperanza, plaza Julio Martinez, 2
+                        cuadras al oeste, 3 cuadras al sur</strong></div>
+                <div class="detail-line">
+                    <small>Ubicación</small>
+                    <!-- Coordenadas: 12.122876, -86.292282
+                         En celular abre la app de Google Maps; en computadora abre la web. -->
+                    <a class="map-link"
+                        href="https://www.google.com/maps/search/?api=1&amp;query=12.122876,-86.292282"
+                        target="_blank" rel="noopener">Abrir en Google Maps</a>
+                </div>
+                <div class="detail-line"><small>Vestimenta</small><strong>Elegante</strong></div>
+            </div>
+            <p style="font-size:15px;font-style:italic">Paleta sugerida: azul marino, celeste y beige.</p>
+            <div class="nav"><button onclick="prev()">‹ Anterior</button><button onclick="next()">Siguiente ›</button>
+            </div>
+        </section>
+
+        <section class="screen" id="s3">
+            <div class="eyebrow">Falta poco para nuestro gran día</div>
+            <h2>Cuenta regresiva</h2>
+            <div class="rule"></div>
+            <div class="count"><span><b id="days">—</b><small>DÍAS</small></span><span><b
+                        id="hours">—</b><small>HORAS</small></span><span><b
+                        id="mins">—</b><small>MIN</small></span><span><b id="secs">—</b><small>SEG</small></span></div>
+            <p style="font-size:20px">“Mejores son dos que uno…”<br><em>Eclesiastés 4:9–12</em></p>
+            <div class="nav"><button onclick="prev()">‹ Anterior</button><button onclick="next()">Siguiente ›</button>
+            </div>
+        </section>
+
+        <section class="screen" id="s4">
+            <div class="eyebrow">Con Dios como centro</div>
+            <h2>Programa cristiano</h2>
+            <div class="rule"></div>
+            <div class="program">
+                <div class="item"><span class="symbol">I</span><span>Entrada de los novios</span></div>
+                <div class="item"><span class="symbol">II</span><span>Bienvenida y oración inicial</span></div>
+                <div class="item"><span class="symbol">III</span><span>Tiempo de adoración</span></div>
+                <div class="item"><span class="symbol">IV</span><span>Especiales musicales</span></div>
+                <div class="item"><span class="symbol">V</span><span>Mensaje de la Palabra de Dios</span></div>
+                <div class="item"><span class="symbol">VI</span><span>Votos matrimoniales e intercambio de
+                        anillos</span></div>
+                <div class="item"><span class="symbol">VII</span><span>Firma del acta matrimonial</span></div>
+                <div class="item"><span class="symbol">VIII</span><span>Oración y bendición</span></div>
+                <div class="item"><span class="symbol">IX</span><span>Presentación de los recién casados y salida</span>
+                </div>
+            </div>
+            <p class="note">La entrada será únicamente de los novios, sin cortejo.</p>
+            <div class="nav"><button onclick="prev()">‹ Anterior</button><button onclick="next()">Siguiente ›</button>
+            </div>
+        </section>
+
+        <section class="screen" id="s5">
+            <div class="eyebrow">Nos encantará contar con usted</div>
+            <h2>Confirmación de asistencia</h2>
+            <div class="rule"></div>
+            <div class="pass">
+                <div class="eyebrow">Pase especial</div>
+                <div class="rings" style="width:130px;height:95px"><svg viewBox="0 0 200 140">
+                        <defs>
+                            <linearGradient id="gold3" x1="0" y1="0" x2="1" y2="1">
+                                <stop stop-color="#ece6dd" />
+                                <stop offset=".5" stop-color="#ad977e" />
+                                <stop offset="1" stop-color="#7f6c55" />
+                            </linearGradient>
+                        </defs>
+                        <ellipse cx="78" cy="78" rx="48" ry="43" fill="none" stroke="url(#gold3)" stroke-width="13" />
+                        <ellipse cx="122" cy="68" rx="48" ry="43" fill="none" stroke="url(#gold3)" stroke-width="13" />
+                    </svg></div>
+                <strong>PASE VÁLIDO PARA 1 PERSONA</strong>
+                <p style="margin:4px 0 0">Julio &amp; Ester · 26.12.2026</p>
+            </div>
+
+            <input id="guestName" name="nombre" placeholder="Nombre" aria-label="Nombre de la persona invitada"
+                autocomplete="given-name">
+            <input id="guestLastName" name="apellido" placeholder="Apellido"
+                aria-label="Apellido de la persona invitada" autocomplete="family-name">
+            <select id="guestRelation" name="parentesco" aria-label="Parentesco" required>
+                <option value="" disabled selected>-- Parentesco --</option>
+                <option value="FAMILIAR">Familiar</option>
+                <option value="AMIGO">Amigo</option>
+                <option value="HERMANO IGLESIA">Hermano de la Iglesia</option>
+            </select>
+            <select id="guestGift" name="tipo_regalo" aria-label="Tipo de regalo" required>
+                <option value="" disabled selected>-- Tipo de regalo --</option>
+                <option value="0">Regalo físico</option>
+                <option value="1">Regalo monetario</option>
+            </select>
+            <!-- Por defecto NO envía por WhatsApp -->
+            <select id="guestWhatsapp" name="enviar_whatsapp" aria-label="Enviar también por WhatsApp">
+                <option value="NO" selected>No, solo registrar mi confirmación</option>
+                <option value="SI">Sí, enviar también por WhatsApp</option>
+            </select>
+
+            <button id="rsvpBtn" onclick="rsvp()">Confirmar invitación</button>
+            <p class="note" id="rsvpStatus" aria-live="polite"></p>
+            <p class="note">Si elige enviar por WhatsApp, se abrirá un mensaje listo para enviar.</p>
+            <div class="nav"><button id="rsvpPrev" onclick="prev()">‹ Anterior</button><button
+                    onclick="next()">Siguiente ›</button>
+            </div>
+        </section>
+
+        <section class="screen" id="s6">
+            <div class="eyebrow">Con amor y la bendición de Dios</div>
+            <h1>Gracias</h1>
+            <div class="rule"></div>
+            <p>por acompañarnos<br>en el comienzo de nuestra historia.</p>
+            <p>Su presencia y cariño hacen este momento aún más inolvidable.</p>
+            <div class="rings"><svg viewBox="0 0 200 140">
+                    <defs>
+                        <linearGradient id="gold4" x1="0" y1="0" x2="1" y2="1">
+                            <stop stop-color="#ece6dd" />
+                            <stop offset=".5" stop-color="#ad977e" />
+                            <stop offset="1" stop-color="#7f6c55" />
+                        </linearGradient>
+                    </defs>
+                    <ellipse cx="78" cy="78" rx="48" ry="43" fill="none" stroke="url(#gold4)" stroke-width="13" />
+                    <ellipse cx="122" cy="68" rx="48" ry="43" fill="none" stroke="url(#gold4)" stroke-width="13" />
+                </svg></div>
+            <h2 style="font-size:50px">Julio &amp; Ester</h2>
+            <button onclick="go(0)">Volver al inicio</button>
+        </section>
+
+        <div class="dots" id="dots"></div>
+    </div>
+
+    <audio id="musica">
+        <source src="./musica.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
